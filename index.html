@@ -1,286 +1,40 @@
-<!DOCTYPE html>
-<html lang="az">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>OmurChat - Gəncənin Brend Məkanı</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-body{min-height:100vh;background:#16072b;color:#fff;overflow-x:hidden}
-.bg-anim{position:fixed;inset:-6%;z-index:0;pointer-events:none;background:radial-gradient(circle at 30% 30%,#9d174d,transparent 50%),radial-gradient(circle at 75% 40%,#5b21b6,transparent 55%),#140529;animation:mv 10s infinite alternate}
-@keyframes mv{0%{transform:scale(1)}100%{transform:scale(1.1) translate(-2%,-2%)}}
-#heartsLayer{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.fly-heart{position:absolute;bottom:-30px;opacity:0;animation:upH linear forwards}
-@keyframes upH{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.85}85%{opacity:.7}100%{transform:translateY(-105vh) scale(1.25) rotate(20deg);opacity:0}}
-.scr{display:none;min-height:100dvh;padding:16px 16px 14px;position:relative;z-index:5;flex-direction:column;justify-content:space-between;align-items:center}
-.scr.on{display:flex}
-.title{font-size:34px;font-weight:900;color:#ffd166;text-align:center}
-.quote{font-size:13.5px;font-style:italic;color:#f3e8ff;text-align:center;margin-top:4px}
-
-/* REAL QIZ ŞƏKİLLƏRİ İLƏ HƏRƏKƏTLİ SƏHNƏ */
-.stage-box{
-  width:100%;max-width:375px;background:linear-gradient(145deg,rgba(88,28,135,.68),rgba(30,10,60,.9));
-  border:1.5px solid rgba(255,209,102,.7);border-radius:22px;padding:14px 10px;text-align:center;
-  box-shadow:0 0 28px rgba(236,72,153,.35);margin:8px 0;
-}
-.notes-bar{display:flex;justify-content:space-around;font-size:16px;margin-bottom:8px;animation:floatNote 2s infinite ease-in-out}
-@keyframes floatNote{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.girls-stage{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px}
-.g-girl{
-  width:54px;height:54px;border-radius:50%;border:2px solid #ffd166;overflow:hidden;
-  box-shadow:0 0 12px rgba(255,77,148,.6);animation:danceGirl 1.8s infinite alternate ease-in-out;flex-shrink:0;
-}
-.g-girl img{width:100%;height:100%;object-fit:cover;display:block}
-.g-girl:nth-child(2){animation-delay:.3s}
-.g-girl:nth-child(4){animation-delay:.6s}
-.g-girl:nth-child(5){animation-delay:.9s}
-@keyframes danceGirl{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-6px) scale(1.06)}}
-.center-mic{
-  width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#ffd166,#ff007f);
-  display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;
-  box-shadow:0 0 22px rgba(255,209,102,.95);animation:pulseMic 1.4s infinite;
-}
-@keyframes pulseMic{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-.brend-t{font-size:18px;font-weight:800;color:#ffd166;margin-bottom:3px}
-.brend-s{font-size:13px;color:#fce7f3;font-style:italic}
-
-.box{width:100%;max-width:380px;text-align:center}
-.gbtn{
-  width:100%;background:#fff;color:#111;border:none;border-radius:30px;padding:13px 20px;
-  font-size:15.5px;font-weight:700;cursor:pointer;margin-bottom:12px;
-  display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.35);
-}
-.g-svg{position:absolute;left:20px;width:22px;height:22px}
-.row{display:flex;justify-content:center;gap:32px;margin-bottom:10px}
-.cbtn{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);border:1.5px solid #ffd166;display:flex;align-items:center;justify-content:center;font-size:21px;margin:0 auto 4px;cursor:pointer}
-.warn{background:rgba(220,38,38,.45);border:1px solid #f87171;color:#fecaca;font-size:11px;font-weight:700;padding:7px;border-radius:12px;margin-top:8px}
-.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;align-items:center;justify-content:center;padding:16px}
-.mod.on{display:flex}
-.card{width:100%;max-width:380px;max-height:88vh;overflow-y:auto;background:#240b44;border:1.5px solid #ffd166;border-radius:20px;padding:18px;text-align:center}
-.inp{width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:14px;margin-bottom:10px;outline:none}
-.pass-wrap{position:relative;margin-bottom:10px}
-.pass-wrap .inp{margin-bottom:0;padding-right:40px}
-.eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:#ffd166;font-size:18px;cursor:pointer}
-.pbtn{width:100%;padding:12px;border-radius:24px;border:none;background:linear-gradient(90deg,#ff7b00,#ff007f);color:#fff;font-weight:700;font-size:14.5px;cursor:pointer}
-.grow{display:flex;align-items:center;gap:10px;padding:11px 6px;border-bottom:1px solid #eee;color:#111;cursor:pointer;text-align:left}
-.avc{width:64px;height:64px;border-radius:50%;background:#581c87;border:2px solid #ffd166;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:32px;overflow:hidden}
-.avc img{width:100%;height:100%;object-fit:cover}
-.pill{padding:6px 12px;border-radius:14px;border:1px solid #ffd166;background:transparent;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
-.pill.on{background:#ffd166;color:#111}
-</style>
-</head>
-<body>
-<div class="bg-anim"></div>
-<div id="heartsLayer"></div>
-
-<div id="s1" class="scr on">
-  <div>
-    <div class="title">💖 OmurChat</div>
-    <div class="quote" id="qt">"Yeni dostluqlar, isti qəlblər və unudulmaz anlar 🌹"</div>
-  </div>
-
-  <!-- 4 REAL QIZ ŞƏKLİ + HƏRƏKƏTLİ MİKROFON + GƏNCƏNİN BREND MƏKANI -->
+  <!-- 2 QIZ ƏLLƏRİNDƏ ÇAXIR QƏDƏHİ + PARLAYAN MİKROFON (100% AÇILAN DAXİLİ QRAFİKA) -->
   <div class="stage-box">
-    <div class="notes-bar"><span>🎵</span><span>🎶</span><span>✨</span><span>🎶</span><span>🎵</span></div>
-    <div class="girls-stage">
-      <div class="g-girl"><img src="https://randomuser.me" alt="Qız 1"></div>
-      <div class="g-girl"><img src="https://randomuser.me" alt="Qız 2"></div>
-      <div class="center-mic">🎤</div>
-      <div class="g-girl"><img src="https://randomuser.me" alt="Qız 3"></div>
-      <div class="g-girl"><img src="https://randomuser.me" alt="Qız 4"></div>
+    <div class="notes-bar"><span>✨</span><span>🥂</span><span>🎶</span><span>🥂</span><span>✨</span></div>
+    <div class="girls-stage" style="gap:10px;">
+      <!-- Sol Qız + Çaxır Qədəhi -->
+      <div class="g-girl" style="width:68px;height:68px;background:linear-gradient(135deg,#ec4899,#8b5cf6);">
+        <svg viewBox="0 0 100 100" width="68" height="68">
+          <circle cx="50" cy="50" r="48" fill="#4c1d95"/>
+          <path d="M22 45 Q50 12 78 45 L84 95 Q50 85 16 95 Z" fill="#1e1b4b"/>
+          <circle cx="50" cy="46" r="21" fill="#fed7aa"/>
+          <path d="M29 42 Q50 22 71 42 Q66 26 50 26 Q34 26 29 42 Z" fill="#1e1b4b"/>
+          <circle cx="43" cy="45" r="2.5" fill="#1e1b4b"/>
+          <circle cx="57" cy="45" r="2.5" fill="#1e1b4b"/>
+          <path d="M43 54 Q50 61 57 54" stroke="#be185d" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M24 96 Q50 70 76 96 Z" fill="#ec4899"/>
+          <text x="68" y="84" font-size="26">🍷</text>
+        </svg>
+      </div>
+
+      <!-- Ortada Parlayan Mikrofon -->
+      <div class="center-mic" style="width:56px;height:56px;font-size:26px;">🎤</div>
+
+      <!-- Sağ Qız + Çaxır Qədəhi -->
+      <div class="g-girl" style="width:68px;height:68px;background:linear-gradient(135deg,#f59e0b,#db2777);">
+        <svg viewBox="0 0 100 100" width="68" height="68">
+          <circle cx="50" cy="50" r="48" fill="#701a75"/>
+          <path d="M20 48 Q50 10 80 48 L86 95 Q50 86 14 95 Z" fill="#78350f"/>
+          <circle cx="50" cy="46" r="21" fill="#fde68a"/>
+          <path d="M29 43 Q50 20 71 43 Q65 25 50 25 Q35 25 29 43 Z" fill="#78350f"/>
+          <circle cx="43" cy="45" r="2.5" fill="#451a03"/>
+          <circle cx="57" cy="45" r="2.5" fill="#451a03"/>
+          <path d="M43 54 Q50 61 57 54" stroke="#be123c" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M24 96 Q50 70 76 96 Z" fill="#f59e0b"/>
+          <text x="6" y="84" font-size="26">🍷</text>
+        </svg>
+      </div>
     </div>
     <div class="brend-t">Gəncənin Brend Məkanı</div>
     <div class="brend-s">Səndən Bir Xatirə ✨</div>
   </div>
-
-  <div class="box">
-    <!-- RƏNGLİ GOOGLE LOQOLU DÜYMƏ -->
-    <button type="button" class="gbtn" id="btnGoogle">
-      <svg class="g-svg" viewBox="0 0 48 48">
-        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-      </svg>
-      Google ilə giriş et
-    </button>
-
-    <div class="row">
-      <div id="btnPhone"><div class="cbtn">📱</div><span style="font-size:12px">Telefon ilə</span></div>
-      <div id="btnEmail"><div class="cbtn">✉️</div><span style="font-size:12px">E-poçt ilə</span></div>
-    </div>
-    <div style="font-size:11px;color:#e9d5ff"><input type="checkbox" id="ag" checked> Xidmət Şərtlərini və Məxfilik Siyasətini qəbul edirəm.</div>
-    <div class="warn">🔞 18 yaşına çatmamış şəxslərin qeydiyyatdan keçməsi qadağandır!</div>
-  </div>
-</div>
-
-<!-- TELEFONDAKI BÜTÜN GMAİL-LƏR SİYAHISI -->
-<div id="mG" class="mod">
-  <div class="card" style="background:#fff;color:#111">
-    <h3 style="margin-bottom:4px">Bir hesab seçin</h3>
-    <p style="font-size:12px;color:#666;margin-bottom:10px">Telefonunuzdakı Gmail hesablarından birini seçin</p>
-    <div id="gList"></div>
-    <div style="display:flex;gap:6px;margin:10px 0">
-      <input id="gCustom" placeholder="Digər Gmail ünvanınızı yazın..." style="flex:1;padding:9px;border:1px solid #ccc;border-radius:10px">
-      <button type="button" id="btnUseG" style="background:#2563eb;color:#fff;border:none;border-radius:10px;padding:0 12px;font-weight:700">Seç</button>
-    </div>
-    <button type="button" class="closeBtn" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;background:#f5f5f5;font-weight:700">Ləğv et</button>
-  </div>
-</div>
-
-<!-- TELEFON + 60s WHATSAPP KOD BƏRPASI -->
-<div id="mP" class="mod">
-  <div class="card">
-    <h3 style="color:#ffd166;margin-bottom:10px">📱 Telefon ilə Giriş</h3>
-    <div style="display:flex;gap:6px">
-      <select id="pCode" class="inp" style="width:105px"><option>+994</option><option>+90</option><option>+7</option><option>+995</option></select>
-      <input id="pNum" type="tel" class="inp" placeholder="50 123 45 67">
-    </div>
-    <div id="pPassRow" style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-      <input id="pPass" type="password" class="inp" style="margin:0;flex:1" placeholder="Parol">
-      <button type="button" id="btnForgot" style="background:none;border:none;color:#ffd166;font-size:11.5px;font-weight:700;text-decoration:underline">Şifrəni unutdum?</button>
-    </div>
-    <div id="waBox" style="display:none;background:rgba(16,185,129,.18);border:1px solid #10b981;border-radius:12px;padding:10px;margin-bottom:10px">
-      <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px">
-        <span style="color:#6ee7b7;font-weight:700">💬 WhatsApp-a kod getdi</span>
-        <span id="tm" style="background:#dc2626;padding:2px 7px;border-radius:8px;font-weight:800">60s</span>
-      </div>
-      <input id="waOtp" class="inp" placeholder="WhatsApp kodunu yaz">
-      <input id="waNewP" type="password" class="inp" placeholder="Yeni şifrəni təyin et">
-      <button type="button" id="btnSaveWa" class="pbtn" style="background:#16a34a">Şifrəni Yenilə ✅</button>
-    </div>
-    <button type="button" id="pGoBtn" class="pbtn">Davam Et 🚀</button>
-    <button type="button" class="pbtn closeBtn" style="background:rgba(255,255,255,.15);margin-top:8px">Geri</button>
-  </div>
-</div>
-
-<!-- E-POÇT MODALI -->
-<div id="mE" class="mod">
-  <div class="card">
-    <h3 style="color:#ffd166;margin-bottom:10px">✉️ E-poçt ilə Giriş</h3>
-    <input id="eInp" type="email" class="inp" placeholder="E-poçt ünvanınız">
-    <button type="button" id="btnGoE" class="pbtn">Davam Et ➡️</button>
-    <button type="button" class="pbtn closeBtn" style="background:rgba(255,255,255,.15);margin-top:8px">Geri</button>
-  </div>
-</div>
-
-<!-- PROFİL QEYDİYYATI (PAROL SAĞINDA GÖZ İŞARƏSİ İLƏ) -->
-<div id="mReg" class="mod">
-  <div class="card">
-    <h3 style="color:#ffd166;margin-bottom:4px">💖 Profil Qeydiyyatı</h3>
-    <p id="srcTxt" style="font-size:12px;color:#ffd166;margin-bottom:10px"></p>
-    <div class="avc" id="avPrev">👨🏻</div>
-    <div style="display:flex;justify-content:center;gap:6px;margin-bottom:12px">
-      <button type="button" class="pill on" id="bM">👨🏻 Kişi</button>
-      <button type="button" class="pill" id="bF">👩🏻 Xanım</button>
-      <label for="fUp" class="pill" style="border-style:dashed">📷 Qalereya</label>
-      <input type="file" id="fUp" accept="image/*" style="display:none">
-    </div>
-    <input id="rName" class="inp" placeholder="1. Ad və ya Ləqəb">
-    <input id="rDate" type="date" class="inp" value="2000-01-01">
-    <select id="rCountry" class="inp"><option>🇦🇿 Azərbaycan</option><option>🇹🇷 Türkiyə</option><option>🇷🇺 Rusiya</option><option>🇬🇪 Gürcüstan</option></select>
-
-    <!-- PAROL + SAĞDA GÖZ İŞARƏSİ -->
-    <div class="pass-wrap">
-      <input id="rP1" type="password" class="inp" placeholder="4. Şifrə (min. 6 simvol)">
-      <button type="button" class="eye-btn" id="eye1">👁️</button>
-    </div>
-
-    <!-- PAROLU TƏSDİQLƏ + SAĞDA GÖZ İŞARƏSİ -->
-    <div class="pass-wrap">
-      <input id="rP2" type="password" class="inp" placeholder="5. Şifrəni Təsdiqlə">
-      <button type="button" class="eye-btn" id="eye2">👁️</button>
-    </div>
-
-    <button type="button" id="btnDoneReg" class="pbtn">Qeydiyyatı Tamamla 🚀</button>
-  </div>
-</div>
-
-<!-- OTAQLAR EKRANI -->
-<div id="s2" class="scr">
-  <div style="width:100%;max-width:420px;display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #444">
-    <b id="uTop">👑 İstifadəçi</b><b style="color:#ffd166">🪙 100M</b>
-  </div>
-  <div style="width:100%;max-width:420px;background:#2e1065;border:1px solid #ffd166;border-radius:16px;padding:16px;margin-top:20px">
-    <b style="color:#ffd166">👑 GƏNCƏ BREND MEKAN</b><br><small>Səndən Bir Xatirə — 20 Mikrofon • Canlı</small>
-  </div>
-  <div></div>
-</div>
-
-<script>
-const qs=['"Yeni dostluqlar, isti qəlblər və unudulmaz anlar 🌹"','"Bir səs bəzən bütün dünyanı dəyişər... 💖"','"Gəncənin ən səmimi ünvanında qəlbinə yaxın insanı tap ✨"'];
-let qi=0;setInterval(()=>{qi=(qi+1)%qs.length;document.getElementById('qt').textContent=qs[qi]},3500);
-const hb=document.getElementById('heartsLayer'),ic=['💖','💜','✨','🌹','💕','🎵'];
-setInterval(()=>{const h=document.createElement('div');h.className='fly-heart';h.textContent=ic[Math.floor(Math.random()*ic.length)];h.style.left=Math.random()*95+'vw';h.style.fontSize=(15+Math.random()*14)+'px';h.style.animationDuration='6s';hb.appendChild(h);setTimeout(()=>h.remove(),6000)},750);
-
-let gms=JSON.parse(localStorage.getItem('omurchat_gmails')||'null')||[
-  {n:'Nicat İsmayılov',e:'nicat.niko1993@gmail.com',c:'#4f46e5'},
-  {n:'Aysel Əliyeva',e:'aysel.aliyeva@gmail.com',c:'#db2777'}
-];
-let otp='',tmr=null,gen='male',imgUrl=null;
-function closeM(){if(tmr)clearInterval(tmr);document.querySelectorAll('.mod').forEach(x=>x.classList.remove('on'))}
-document.querySelectorAll('.closeBtn').forEach(b=>b.onclick=closeM);
-
-// GÖZ İŞARƏSİ (ŞİFRƏNİ GÖSTƏR / GİZLƏT)
-function toggleEye(inpId, btn){
-  const el=document.getElementById(inpId);
-  if(el.type==='password'){el.type='text';btn.textContent='🙈';}
-  else{el.type='password';btn.textContent='👁️';}
-}
-document.getElementById('eye1').onclick=function(){toggleEye('rP1',this);};
-document.getElementById('eye2').onclick=function(){toggleEye('rP2',this);};
-
-// GOOGLE HESAB SEÇİCİ (TELEFONDAKI GMAİL-LƏR)
-document.getElementById('btnGoogle').onclick=async ()=>{
-  if(navigator.credentials && navigator.credentials.get){
-    try{
-      const cred=await navigator.credentials.get({password:true,mediation:'optional'});
-      if(cred && cred.id && cred.id.includes('@') && !gms.some(g=>g.e===cred.id)){
-        gms.unshift({n:cred.name||cred.id.split('@')[0],e:cred.id,c:'#16a34a'});
-      }
-    }catch(e){}
-  }
-  document.getElementById('gList').innerHTML=gms.map((x,i)=>`<div class="grow" onclick="pickG(${i})"><b style="background:${x.c||'#4f46e5'};color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center">${x.n[0].toUpperCase()}</b><div style="flex:1"><b>${x.n}</b><br><small style="color:#666">${x.e}</small></div><span style="color:#2563eb;font-size:12px;font-weight:700">Seç ➔</span></div>`).join('');
-  document.getElementById('mG').classList.add('on');
-};
-window.pickG=i=>{closeM();document.getElementById('rName').value=gms[i].n;document.getElementById('srcTxt').textContent='Google: '+gms[i].e;document.getElementById('mReg').classList.add('on')};
-document.getElementById('btnUseG').onclick=()=>{
-  const v=document.getElementById('gCustom').value.trim();
-  if(!v.includes('@'))return alert('Düzgün Gmail yazın');
-  if(!gms.some(g=>g.e===v)){gms.unshift({n:v.split('@')[0],e:v,c:'#7c3aed'});localStorage.setItem('omurchat_gmails',JSON.stringify(gms));}
-  closeM();document.getElementById('rName').value=v.split('@')[0];document.getElementById('srcTxt').textContent='Google: '+v;document.getElementById('mReg').classList.add('on');
-};
-
-document.getElementById('btnPhone').onclick=()=>{document.getElementById('waBox').style.display='none';document.getElementById('pPassRow').style.display='flex';document.getElementById('pGoBtn').style.display='block';document.getElementById('mP').classList.add('on')};
-document.getElementById('btnForgot').onclick=()=>{
-  const n=document.getElementById('pNum').value.trim();if(n.length<7)return alert('Əvvəlcə nömrəni yazın');
-  otp=Math.floor(100000+Math.random()*899999).toString();
-  document.getElementById('pPassRow').style.display='none';document.getElementById('pGoBtn').style.display='none';document.getElementById('waBox').style.display='block';
-  let s=60;document.getElementById('tm').textContent='60s';if(tmr)clearInterval(tmr);
-  tmr=setInterval(()=>{s--;document.getElementById('tm').textContent=s+'s';if(s<=0){clearInterval(tmr);document.getElementById('tm').textContent='Bitdi'}},1000);
-  alert('💬 WhatsApp Kodu ('+document.getElementById('pCode').value+n+'): '+otp);
-};
-document.getElementById('btnSaveWa').onclick=()=>{
-  if(document.getElementById('waOtp').value.trim()!==otp)return alert('❌ Kod səhvdir');
-  const p=document.getElementById('waNewP').value.trim();if(p.length<6)return alert('Şifrə min. 6 simvol olmalıdır');
-  closeM();document.getElementById('rP1').value=p;document.getElementById('rP2').value=p;document.getElementById('srcTxt').textContent=document.getElementById('pCode').value+document.getElementById('pNum').value;document.getElementById('mReg').classList.add('on');
-};
-document.getElementById('pGoBtn').onclick=()=>{
-  const n=document.getElementById('pNum').value.trim(),p=document.getElementById('pPass').value.trim();
-  if(n.length<7||p.length<4)return alert('Nömrə və parol yazın');
-  closeM();document.getElementById('rP1').value=p;document.getElementById('srcTxt').textContent=document.getElementById('pCode').value+n;document.getElementById('mReg').classList.add('on');
-};
-document.getElementById('btnEmail').onclick=()=>document.getElementById('mE').classList.add('on');
-document.getElementById('btnGoE').onclick=()=>{const v=document.getElementById('eInp').value.trim();if(!v.includes('@'))return alert('Düzgün E-poçt yazın');closeM();document.getElementById('rName').value=v.split('@')[0];document.getElementById('srcTxt').textContent=v;document.getElementById('mReg').classList.add('on')};
-function setG(g){gen=g;document.getElementById('bM').classList.toggle('on',g==='male');document.getElementById('bF').classList.toggle('on',g==='female');if(!imgUrl)document.getElementById('avPrev').textContent=g==='female'?'👩🏻':'👨🏻'}
-document.getElementById('bM').onclick=()=>setG('male');document.getElementById('bF').onclick=()=>setG('female');
-document.getElementById('fUp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{imgUrl=ev.target.result;document.getElementById('avPrev').innerHTML='<img src="'+imgUrl+'">'};r.readAsDataURL(f)};
-document.getElementById('btnDoneReg').onclick=()=>{
-  const nm=document.getElementById('rName').value.trim(),dt=new Date(document.getElementById('rDate').value),p1=document.getElementById('rP1').value,p2=document.getElementById('rP2').value;
-  const age=new Date().getFullYear()-dt.getFullYear();
-  if(!nm)return alert('Ad yazın');if(age<18)return alert('🔞 18 yaşdan kiçiklərə qadağandır!');if(p1.length<6||p1!==p2)return alert('Şifrələr min. 6 simvol və eyni olmalıdır');
-  closeM();document.getElementById('uTop').textContent=(gen==='female'?'👩🏻 ':'👨🏻 ')+nm+' ('+age+' yaş)';document.getElementById('s1').classList.remove('on');document.getElementById('s2').classList.add('on');
-};
-</script>
-</body>
-</html>
