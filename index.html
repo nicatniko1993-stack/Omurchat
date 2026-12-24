@@ -12,14 +12,42 @@ body{min-height:100vh;background:#16072b;color:#fff;overflow-x:hidden}
 #heartsLayer{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .fly-heart{position:absolute;bottom:-30px;opacity:0;animation:upH linear forwards}
 @keyframes upH{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.85}85%{opacity:.7}100%{transform:translateY(-105vh) scale(1.25) rotate(20deg);opacity:0}}
-.scr{display:none;min-height:100dvh;padding:18px 16px 14px;position:relative;z-index:5;flex-direction:column;justify-content:space-between;align-items:center}
+.scr{display:none;min-height:100dvh;padding:16px 16px 14px;position:relative;z-index:5;flex-direction:column;justify-content:space-between;align-items:center}
 .scr.on{display:flex}
-.title{font-size:36px;font-weight:900;color:#ffd166;text-align:center}
-.quote{font-size:14px;font-style:italic;color:#fff;text-align:center;margin-top:6px}
+.title{font-size:34px;font-weight:900;color:#ffd166;text-align:center}
+.quote{font-size:13.5px;font-style:italic;color:#f3e8ff;text-align:center;margin-top:4px}
+
+/* ORTADAKI HƏRƏKƏTLİ KARAOKE QIZLAR SƏHNƏSİ + GƏNCƏNİN BREND MƏKANI */
+.stage-box{
+  width:100%;max-width:370px;background:linear-gradient(145deg,rgba(88,28,135,.65),rgba(30,10,60,.88));
+  border:1.5px solid rgba(255,209,102,.65);border-radius:22px;padding:14px 12px;text-align:center;
+  box-shadow:0 0 28px rgba(236,72,153,.35);margin:8px 0;
+}
+.notes-bar{display:flex;justify-content:space-around;font-size:16px;margin-bottom:6px;animation:floatNote 2s infinite ease-in-out}
+@keyframes floatNote{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.girls-stage{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px}
+.g-girl{
+  width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#f59e0b);
+  border:2px solid #ffd166;display:flex;align-items:center;justify-content:center;font-size:28px;
+  animation:danceGirl 1.8s infinite alternate ease-in-out;
+}
+.g-girl:nth-child(2){animation-delay:.3s}
+.g-girl:nth-child(4){animation-delay:.6s}
+.g-girl:nth-child(5){animation-delay:.9s}
+@keyframes danceGirl{0%{transform:translateY(0) rotate(-5deg)}100%{transform:translateY(-6px) rotate(5deg)}}
+.center-mic{
+  width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#ffd166,#ff007f);
+  display:flex;align-items:center;justify-content:center;font-size:30px;
+  box-shadow:0 0 22px rgba(255,209,102,.9);animation:pulseMic 1.4s infinite;
+}
+@keyframes pulseMic{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.brend-t{font-size:18px;font-weight:800;color:#ffd166;margin-bottom:3px}
+.brend-s{font-size:13px;color:#fce7f3;font-style:italic}
+
 .box{width:100%;max-width:380px;text-align:center}
-.gbtn{width:100%;background:#fff;color:#111;border:none;border-radius:30px;padding:13px;font-size:15.5px;font-weight:700;cursor:pointer;margin-bottom:14px}
-.row{display:flex;justify-content:center;gap:32px;margin-bottom:12px}
-.cbtn{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.18);border:1.5px solid #ffd166;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 4px;cursor:pointer}
+.gbtn{width:100%;background:#fff;color:#111;border:none;border-radius:30px;padding:13px;font-size:15.5px;font-weight:700;cursor:pointer;margin-bottom:12px}
+.row{display:flex;justify-content:center;gap:32px;margin-bottom:10px}
+.cbtn{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);border:1.5px solid #ffd166;display:flex;align-items:center;justify-content:center;font-size:21px;margin:0 auto 4px;cursor:pointer}
 .warn{background:rgba(220,38,38,.45);border:1px solid #f87171;color:#fecaca;font-size:11px;font-weight:700;padding:7px;border-radius:12px;margin-top:8px}
 .mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;align-items:center;justify-content:center;padding:16px}
 .mod.on{display:flex}
@@ -42,6 +70,21 @@ body{min-height:100vh;background:#16072b;color:#fff;overflow-x:hidden}
     <div class="title">💖 OmurChat</div>
     <div class="quote" id="qt">"Yeni dostluqlar, isti qəlblər və unudulmaz anlar 🌹"</div>
   </div>
+
+  <!-- 4 QIZ HƏRƏKƏTLİ KARAOKE + MİKROFON + GƏNCƏNİN BREND MƏKANI -->
+  <div class="stage-box">
+    <div class="notes-bar"><span>🎵</span><span>🎶</span><span>✨</span><span>🎶</span><span>🎵</span></div>
+    <div class="girls-stage">
+      <div class="g-girl">👩🏻‍🎤</div>
+      <div class="g-girl">👩🏽‍🎤</div>
+      <div class="center-mic">🎤</div>
+      <div class="g-girl">👩🏼‍🎤</div>
+      <div class="g-girl">👩🏻‍🦱</div>
+    </div>
+    <div class="brend-t">Gəncənin Brend Məkanı</div>
+    <div class="brend-s">Səndən Bir Xatirə ✨</div>
+  </div>
+
   <div class="box">
     <button type="button" class="gbtn" id="btnGoogle">G &nbsp; Google ilə giriş et</button>
     <div class="row">
@@ -53,6 +96,7 @@ body{min-height:100vh;background:#16072b;color:#fff;overflow-x:hidden}
   </div>
 </div>
 
+<!-- MODALLAR -->
 <div id="mG" class="mod">
   <div class="card" style="background:#fff;color:#111">
     <h3 style="margin-bottom:4px">Bir hesab seçin</h3>
