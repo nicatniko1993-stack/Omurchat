@@ -8,14 +8,14 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
 body{min-height:100vh;background:#16072b;color:#fff;overflow-x:hidden}
 
-/* OMURCHAT SEVGİ & DOSTLUQ MÖVZULU CANLI HƏRƏKƏTLİ ARXA FON */
+/* SƏNİN YÜKLƏDİYİN ŞƏKİL (bg (1).jpg) - TAM EKRAN HƏRƏKƏTLİ ARXA FON */
 .bg-anim{
   position:fixed;inset:-6%;z-index:0;pointer-events:none;
   background-image:
-    linear-gradient(180deg, rgba(24,7,52,0.35) 0%, rgba(28,8,62,0.25) 48%, rgba(12,3,28,0.92) 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 400 800'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%232e1065'/%3E%3Cstop offset='45%25' stop-color='%23831843'/%3E%3Cstop offset='100%25' stop-color='%231e1b4b'/%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='50%25' cy='42%25' r='45%25'%3E%3Cstop offset='0%25' stop-color='%23f472b6' stop-opacity='0.55'/%3E%3Cstop offset='100%25' stop-color='%23f472b6' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='400' height='800' fill='url(%23sky)'/%3E%3Ccircle cx='200' cy='330' r='180' fill='url(%23glow)'/%3E%3Ccircle cx='315' cy='150' r='34' fill='%23fef08a' opacity='0.85'/%3E%3Ccircle cx='75' cy='180' r='2' fill='%23fff'/%3E%3Ccircle cx='140' cy='130' r='2.5' fill='%23fde047'/%3E%3Ccircle cx='260' cy='210' r='2' fill='%23fff'/%3E%3Ccircle cx='340' cy='250' r='2.5' fill='%23f9a8d4'/%3E%3C!-- Sol 3D Chibi Qız --%3E%3Ccircle cx='152' cy='370' r='44' fill='%23fed7aa'/%3E%3Cpath d='M102 368 Q152 295 202 368 L210 455 Q152 435 94 455 Z' fill='%231e1b4b'/%3E%3Cpath d='M110 355 Q152 315 194 355 L186 332 Q152 308 118 332 Z' fill='%23f43f5e'/%3E%3Ccircle cx='138' cy='372' r='4.5' fill='%231e1b4b'/%3E%3Ccircle cx='166' cy='372' r='4.5' fill='%231e1b4b'/%3E%3Ccircle cx='136' cy='370' r='1.5' fill='%23fff'/%3E%3Ccircle cx='164' cy='370' r='1.5' fill='%23fff'/%3E%3Cellipse cx='130' cy='382' rx='6' ry='3' fill='%23fb7185' opacity='0.6'/%3E%3Cellipse cx='174' cy='382' rx='6' ry='3' fill='%23fb7185' opacity='0.6'/%3E%3Cpath d='M145 388 Q152 395 159 388' stroke='%23be185d' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M98 550 Q152 420 206 550 Z' fill='%23ec4899'/%3E%3C!-- Sağ 3D Chibi Qız / Dost --%3E%3Ccircle cx='248' cy='375' r='43' fill='%23fde68a'/%3E%3Cpath d='M198 372 Q248 300 298 372 L306 458 Q248 438 190 458 Z' fill='%234c1d95'/%3E%3Cpath d='M206 358 Q248 318 290 358 L282 335 Q248 312 214 335 Z' fill='%23fbbf24'/%3E%3Ccircle cx='234' cy='376' r='4.5' fill='%231e1b4b'/%3E%3Ccircle cx='262' cy='376' r='4.5' fill='%231e1b4b'/%3E%3Ccircle cx='232' cy='374' r='1.5' fill='%23fff'/%3E%3Ccircle cx='260' cy='374' r='1.5' fill='%23fff'/%3E%3Cellipse cx='226' cy='386' rx='6' ry='3' fill='%23fb7185' opacity='0.6'/%3E%3Cellipse cx='270' cy='386' rx='6' ry='3' fill='%23fb7185' opacity='0.6'/%3E%3Cpath d='M241 392 Q248 399 255 392' stroke='%23be185d' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M194 550 Q248 425 302 550 Z' fill='%238b5cf6'/%3E%3C!-- Ortada Parlayan Böyük Sevgi Ürəyi --%3E%3Cpath d='M200 295 C200 278 175 272 175 290 C175 305 200 320 200 320 C200 320 225 305 225 290 C225 272 200 278 200 295 Z' fill='%23ff2a85'/%3E%3C/svg%3E");
+    linear-gradient(180deg, rgba(24,7,52,0.38) 0%, rgba(20,6,44,0.22) 48%, rgba(12,3,28,0.92) 100%),
+    url('bg (1).jpg');
   background-size:cover;
-  background-position:center;
+  background-position:center top;
   animation:liveBgMove 11s ease-in-out infinite alternate;
 }
 @keyframes liveBgMove{
@@ -24,7 +24,7 @@ body{min-height:100vh;background:#16072b;color:#fff;overflow-x:hidden}
   100%{transform:scale(1.04) translate(1.5%,1%)}
 }
 
-/* UÇUŞAN ÜRƏKLƏR VƏ PARILTILAR */
+/* UÇUŞAN ÜRƏKLƏR */
 #heartsLayer{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .fly-heart{position:absolute;bottom:-30px;opacity:0;animation:upH linear forwards}
 @keyframes upH{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.95}85%{opacity:.8}100%{transform:translateY(-105vh) scale(1.3) rotate(20deg);opacity:0}}
@@ -33,12 +33,12 @@ body{min-height:100vh;background:#16072b;color:#fff;overflow-x:hidden}
 .scr.on{display:flex}
 
 .top-area{text-align:center;margin-top:4px}
-.title{font-size:36px;font-weight:900;color:#ffd166;text-shadow:0 3px 14px rgba(0,0,0,.9)}
+.title{font-size:36px;font-weight:900;color:#ffd166;text-shadow:0 3px 14px rgba(0,0,0,.95)}
 .quote{font-size:14px;font-style:italic;color:#ffffff;margin-top:4px;text-shadow:0 2px 10px rgba(0,0,0,.95)}
 .brend-badge{
   display:inline-block;margin-top:10px;padding:6px 16px;border-radius:20px;
-  background:rgba(24,8,48,0.65);backdrop-filter:blur(6px);
-  border:1px solid rgba(255,209,102,0.75);
+  background:rgba(24,8,48,0.68);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,209,102,0.8);
 }
 .brend-t{font-size:15px;font-weight:800;color:#ffd166}
 .brend-s{font-size:12px;color:#fce7f3;font-style:italic}
@@ -51,8 +51,8 @@ body{min-height:100vh;background:#16072b;color:#fff;overflow-x:hidden}
 }
 .g-svg{position:absolute;left:20px;width:22px;height:22px}
 .row{display:flex;justify-content:center;gap:32px;margin-bottom:10px}
-.cbtn{width:48px;height:48px;border-radius:50%;background:rgba(24,8,48,.55);backdrop-filter:blur(5px);border:1.5px solid #ffd166;display:flex;align-items:center;justify-content:center;font-size:21px;margin:0 auto 4px;cursor:pointer}
-.warn{background:rgba(220,38,38,.55);backdrop-filter:blur(4px);border:1px solid #f87171;color:#fecaca;font-size:11px;font-weight:700;padding:7px;border-radius:12px;margin-top:8px}
+.cbtn{width:48px;height:48px;border-radius:50%;background:rgba(24,8,48,.58);backdrop-filter:blur(5px);border:1.5px solid #ffd166;display:flex;align-items:center;justify-content:center;font-size:21px;margin:0 auto 4px;cursor:pointer}
+.warn{background:rgba(220,38,38,.58);backdrop-filter:blur(4px);border:1px solid #f87171;color:#fecaca;font-size:11px;font-weight:700;padding:7px;border-radius:12px;margin-top:8px}
 
 .mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;align-items:center;justify-content:center;padding:16px}
 .mod.on{display:flex}
